@@ -136,11 +136,11 @@ States: `TODO` | `IN PROGRESS` | `IN REVIEW` | `DONE` | `BLOCKED` | `DROPPED`
 | N7-05 | Pre-registration commit | IN REVIEW | | `docs/preregistration.md`; freezes N7-09/10/11 hypotheses |
 | N7-06 | DataDecide decomposition (E3) | IN REVIEW | | exploratory; ceiling ~0.915, reordering real at 530M (decisions 2026-11-21) |
 | N7-07 | Re-score prior conclusions (E6) | TODO | |  |
-| N7-08 | Alternative targets (E7) | TODO | |  |
+| N7-08 | Alternative targets (E7) | IN REVIEW | | exploratory; ceiling 0.895-0.915 and shrinking reordering hold for 530M target and acc_per_char |
 | N7-09 | Instance-level noise (E5) | IN REVIEW | | 24 recipes (PI deviation); I2, I3 met; I3 interpretation limited (decisions 2026-11-21) |
 | N7-10 | Many-seed checks (E4/E4b) | IN PROGRESS | | S1 done (criterion not met, 5/8); S2 (PolyPythia) needs GPU |
 | N7-11 | Confirmatory re-evaluation on new benchmarks (E11) | TODO | |  |
-| N7-12 | Tie-aware abstention rule (E10) | TODO | | stretch |
+| N7-12 | Tie-aware abstention rule (E10) | IN REVIEW | | exploratory; fixes noise errors (530M: 72% decided at 94.5% latent acc) but not reordering |
 | N7-13 | Workshop draft | TODO | |  |
 | **GATE-C7** | **Compute for prospective training (E9)** | TODO | | PI |
 

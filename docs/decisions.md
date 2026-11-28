@@ -1454,3 +1454,44 @@ Item sampling contributes a median **0.44** of the variance of a 1B pairwise sco
 - **Status.** Recorded before any PolyPythia data existed. The analysis script `experiments/n7_10_s2_polypythia.py` is committed now, before the data.
 
 **Decided by:** PI (2026-11-22: "fix this in the best way possible").
+
+## 2026-11-29 — N7-08 and N7-12 (exploratory): the decomposition is robust to the target choice; a tie-aware rule fixes noise errors but not reordering errors
+
+### N7-08: target-definition sensitivity
+
+Source: `results/n7_08_alt_targets.json`. The N7-06 decomposition was repeated with a 530M target instead of 1B, and with `acc_per_char` instead of `primary_metric`.
+
+- **The ceiling is stable.** It is 0.895–0.915 in all four configurations; at 1B, 0.915 on `primary_metric` and 0.906–0.912 on `acc_per_char`. Test–retest is 0.833–0.843.
+- **True reordering shrinks as the proxy approaches the target in every configuration:**
+
+| Target, metric | Proxy | reorder |
+|---|---|---|
+| 1B, `primary_metric` | 150M | 0.221 |
+| | 530M | 0.078 |
+| 530M, `primary_metric` | 150M | 0.165 |
+| | 300M | 0.061 |
+| 1B, `acc_per_char` | 150M | 0.200 |
+| | 530M | 0.046 |
+
+- **Caveat.** `acc_per_char` shares models and items with `primary_metric`, so it is a sensitivity check, not independent evidence.
+
+### N7-12: tie-aware decision rule
+
+Source: `results/n7_12_tie_rule.json`.
+
+- **The rule.** Declare the proxy's winner only when the proxy |z| ≥ c. The threshold c is chosen by leave-one-task-out calibration to a requested latent accuracy; latent means against the noise-free 1B means under the EB model.
+- **Results at a requested latent accuracy of 0.95:**
+
+| Proxy | Pairs decided | Mean latent accuracy | Worst task | Accuracy vs the noisy 3-seed target |
+|---|---|---|---|---|
+| 530M | 0.72 | 0.945 | 0.864 | 0.924 |
+| 300M | 0.62 | 0.946 | — | — |
+| 150M | 0.31 | 0.933 | — | — |
+| 60M | 0.18 | 0.903 | 0.47 | — |
+
+  If 530M always decides, its latent accuracy is 0.868.
+- **The pairs it abstains on are true near-ties.** At 530M the median true 1B gap is about 1.0 seed-SD for abstained pairs, against 4.7 for decided pairs.
+- **The limitation.** At small scale the rule cannot reach the requested accuracy, because most errors there are true reordering (N7-06), which no confidence threshold detects.
+- **The usable recommendation for the paper.** Abstain on |z| below about 1.3 at 300M–530M and report "too close to call"; do not trust any threshold at 150M or below. All of this is exploratory.
+
+**Decided by:** Agent (orchestrator), N7-08 and N7-12.
