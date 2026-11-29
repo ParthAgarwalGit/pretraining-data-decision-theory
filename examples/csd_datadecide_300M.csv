@@ -1,0 +1,76 @@
+recipe,size,compute,seed,task,score
+C4,300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.445696
+C4,300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.453485
+C4,300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.442778
+DCLM-Baseline,300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.472636
+DCLM-Baseline,300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.484742
+DCLM-Baseline,300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.476616
+DCLM-Baseline (QC 10%),300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.500919
+DCLM-Baseline (QC 10%),300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.497426
+DCLM-Baseline (QC 10%),300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.501132
+DCLM-Baseline (QC 20%),300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.490483
+DCLM-Baseline (QC 20%),300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.49369
+DCLM-Baseline (QC 20%),300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.503947
+"DCLM-Baseline (QC 7%, FW2)",300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.50119
+"DCLM-Baseline (QC 7%, FW2)",300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.504046
+"DCLM-Baseline (QC 7%, FW2)",300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.506201
+"DCLM-Baseline (QC 7%, FW3)",300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.503452
+"DCLM-Baseline (QC 7%, FW3)",300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.50444
+"DCLM-Baseline (QC 7%, FW3)",300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.502406
+DCLM-Baseline (QC FW 10%),300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.499144
+DCLM-Baseline (QC FW 10%),300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.514063
+DCLM-Baseline (QC FW 10%),300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.510281
+DCLM-Baseline (QC FW 3%),300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.496108
+DCLM-Baseline (QC FW 3%),300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.504529
+DCLM-Baseline (QC FW 3%),300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.487148
+DCLM-Baseline 25% / Dolma 75%,300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.469571
+DCLM-Baseline 25% / Dolma 75%,300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.473416
+DCLM-Baseline 25% / Dolma 75%,300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.480486
+DCLM-Baseline 50% / Dolma 50%,300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.476223
+DCLM-Baseline 50% / Dolma 50%,300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.46839
+DCLM-Baseline 50% / Dolma 50%,300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.479264
+DCLM-Baseline 75% / Dolma 25%,300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.485449
+DCLM-Baseline 75% / Dolma 25%,300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.470406
+DCLM-Baseline 75% / Dolma 25%,300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.483292
+Dolma1.6++,300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.43634
+Dolma1.6++,300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.441126
+Dolma1.6++,300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.430872
+Dolma1.7,300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.437401
+Dolma1.7,300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.434768
+Dolma1.7,300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.443425
+Dolma1.7 (no Flan),300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.455959
+Dolma1.7 (no Flan),300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.460132
+Dolma1.7 (no Flan),300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.455105
+Dolma1.7 (no Reddit),300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.44535
+Dolma1.7 (no Reddit),300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.435736
+Dolma1.7 (no Reddit),300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.444856
+Dolma1.7 (no code),300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.451011
+Dolma1.7 (no code),300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.45251
+Dolma1.7 (no code),300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.436345
+"Dolma1.7 (no math, code)",300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.43804
+"Dolma1.7 (no math, code)",300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.432762
+"Dolma1.7 (no math, code)",300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.441771
+Falcon,300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.465881
+Falcon,300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.46944
+Falcon,300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.460607
+Falcon+CC,300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.450922
+Falcon+CC,300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.460902
+Falcon+CC,300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.464166
+Falcon+CC (QC 10%),300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.494053
+Falcon+CC (QC 10%),300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.479765
+Falcon+CC (QC 10%),300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.488498
+Falcon+CC (QC 20%),300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.488844
+Falcon+CC (QC 20%),300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.492216
+Falcon+CC (QC 20%),300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.475127
+Falcon+CC (QC Orig 10%),300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.48977
+Falcon+CC (QC Orig 10%),300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.501974
+Falcon+CC (QC Orig 10%),300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.483964
+Falcon+CC (QC Tulu 10%),300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.470446
+Falcon+CC (QC Tulu 10%),300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.484041
+Falcon+CC (QC Tulu 10%),300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.484374
+FineWeb-Edu,300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.479415
+FineWeb-Edu,300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.481283
+FineWeb-Edu,300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.495386
+FineWeb-Pro,300M,5.66196613152768e+19,default,olmes_10_macro_avg,0.484249
+FineWeb-Pro,300M,5.66196613152768e+19,small aux 2,olmes_10_macro_avg,0.489892
+FineWeb-Pro,300M,5.66196613152768e+19,small aux 3,olmes_10_macro_avg,0.487061
