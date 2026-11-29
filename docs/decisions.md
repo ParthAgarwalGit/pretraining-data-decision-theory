@@ -1510,3 +1510,21 @@ Source: `results/n7_14_dev.json`, leave-one-task-out on OLMES-10, predicting obs
 - **Anchored variant.** It helps only at 60M. CSD-pooled is primary because it needs just one proxy scale.
 
 **Decided by:** Agent (orchestrator), N7-14. The confirmatory test is pre-registered in `docs/preregistration.md`, Addendum 2.
+
+## 2026-11-29 — N7-14 CONFIRMATORY: CSD supported on all four pre-registered hypotheses
+
+Source: `results/n7_14_confirmatory.json`, frozen at `ff2f362`. The data are SciQ, LAMBADA and BLiMP for proxies 150M, 300M and 530M, predicting the observed 3-seed 1B outcomes. The transfer curve was fit on OLMES-10 using targets ≤ 530M only.
+
+| | Comparison | Result | Benchmarks in direction | Verdict |
+|---|---|---|---|---|
+| H1 | Brier(CSD) − Brier(ranking with constant confidence) | −0.024 [−0.032, −0.017] | 3/3 | supported |
+| H2 | ECE: CSD 0.020 vs noise-only 0.047 vs constant confidence 0.063 | criterion met | 3/3 | supported |
+| H3 | Brier(CSD) − Brier(extrapolation), at 300M and 530M | −0.053 [−0.085, −0.028] | 3/3 | supported |
+| H4 | Brier(CSD) − Brier(noise-only) | −0.003 [−0.009, +0.002] | 3/3 | supported (non-inferior) |
+
+- **Pooled Brier scores:** CSD 0.091, noise-only 0.094, constant confidence 0.115, plain ranking 0.127, extrapolation 0.134.
+- **Reliability.** Predicted probability against observed frequency: 0.93 → 0.93 and 0.99 → 0.98. One mid range is under-confident: 0.72 → 0.82.
+- **Determinism.** A re-run gave an identical payload.
+- **Interpretation.** CSD's gain over a seed-aware noise-only rule is calibration, not Brier score. Its large gains are over what labs typically use: ranking with or without a constant confidence, and extrapolation.
+
+**Decided by:** Agent (orchestrator). The results are reported as obtained.

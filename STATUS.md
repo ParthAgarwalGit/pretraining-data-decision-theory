@@ -141,6 +141,7 @@ States: `TODO` | `IN PROGRESS` | `IN REVIEW` | `DONE` | `BLOCKED` | `DROPPED`
 | N7-10 | Many-seed checks (E4/E4b) | IN PROGRESS | | S1 done (criterion not met, 5/8); S2 (PolyPythia) needs GPU |
 | N7-11 | Confirmatory re-evaluation on new benchmarks (E11) | TODO | |  |
 | N7-12 | Tie-aware abstention rule (E10) | IN REVIEW | | exploratory; fixes noise errors (530M: 72% decided at 94.5% latent acc) but not reordering |
+| N7-14 | Calibrated Small-Scale Decisions (CSD) method | IN REVIEW | | pre-registered H1-H4 all supported (`results/n7_14_confirmatory.json`); `pdt decide` CLI next |
 | N7-13 | Workshop draft | TODO | |  |
 | **GATE-C7** | **Compute for prospective training (E9)** | TODO | | PI |
 
