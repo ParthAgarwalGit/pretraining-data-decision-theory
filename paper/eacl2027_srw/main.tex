@@ -1,0 +1,292 @@
+% EACL 2027 Student Research Workshop -- short paper (4 pages + references).
+% All numbers come from numbers.tex, generated from committed results/*.json by
+% experiments/n7_13_paper_numbers.py. Figures: experiments/n7_13_paper_figures.py.
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\input{numbers}
+
+\newcommand{\E}{\textsuperscript{[E]}}
+\newcommand{\C}{\textsuperscript{[C]}}
+
+\title{Small Experiments Are Right More Often Than They Look:\\
+A Noise Decomposition of Data-Recipe Decisions}
+
+\author{Anonymous EACL submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Pretraining data recipes are chosen by training small proxy models and trusting their
+ranking. On DataDecide, such small-scale rankings agree with a 1B-parameter target on
+about 80\% of recipe pairs, a figure usually read as the error of small experiments. We
+show that it mixes three error sources: noise in the proxy runs, noise in the few-seed
+target itself, and genuine reordering of recipes across scale. With a validated
+empirical-Bayes estimator we find that the 3-seed 1B ranking misorders enough pairs to cap
+measurable agreement near \nceiling{}, that true reordering is real but shrinks with
+proxy scale, and that on pairs the target resolves clearly, mid-size proxies are almost
+always right. All five pre-registered hypotheses replicate on 300 re-scored checkpoints
+and three benchmarks unused during development. We turn the decomposition into a method,
+Calibrated Small-Scale Decisions (CSD), that gives calibrated probabilities that one
+recipe beats another at a larger scale; in a pre-registered test its calibration error
+is \nececsd{}.
+\end{abstract}
+
+\section{Introduction}
+Training a large language model on every candidate pretraining corpus is unaffordable,
+so data decisions are made with small proxy models whose ranking is assumed to carry over
+to scale. DataDecide \citep{magnusson2025datadecide} measured this directly: ranking 25
+recipes with small models picks the better of two recipes about 80\% of the time against
+1B-parameter targets, and fitting scaling laws does not beat simply ranking at the largest
+affordable size \citep[see also][]{bhagia2024ladder,choshen2025hitchhiker}.
+
+That 80\% compares two noisy measurements. Retraining a model with another random seed
+moves its benchmark score, and the 1B ``answer key'' is itself an average of only three
+seeds. When the small and large rankings disagree, the cause can be (i)~a fluke in the
+proxy runs, (ii)~a fluke in the target runs, or (iii)~a true reversal of the recipes
+between scales. Only (iii) is a real failure of small experiments, and nobody has
+separated the three.
+
+We make four contributions. (1)~Estimands and a simulation-validated empirical-Bayes
+estimator that decompose decision error into target noise, proxy noise and true
+reordering, with recipe-clustered uncertainty. (2)~Findings on DataDecide: the target's
+own noise caps measurable decision accuracy, true reordering shrinks with proxy scale, and
+proxies are nearly always right on pairs the target can resolve. (3)~A pre-registered
+replication on 300 re-scored checkpoints and three new benchmarks, in which all
+hypotheses hold. (4)~\emph{Calibrated Small-Scale Decisions} (CSD), a method and
+command-line tool that converts a lab's own small runs into calibrated win probabilities
+at a larger target, validated in a second pre-registered test. Results marked \E{} are
+exploratory and \C{} confirmatory.
+
+\section{Setup and Method}
+\paragraph{Data.} DataDecide trains 25 recipes at 14 sizes (4M--1B parameters) with three
+seeds each and evaluates them on ten OLMES tasks
+\citep{magnusson2025datadecide,gu2024olmes}. We use final checkpoints and the 1B models as
+target. The 750M models are excluded because they saw fewer training tokens than the 530M
+models. A \emph{decision} is the sign of the difference between two recipes' $k$-seed
+mean scores; with 25 recipes there are 300 pairs per task.
+
+\paragraph{Model and estimands.} Per task and proxy size $s$, recipe $r$ has true mean
+scores $(\mu_{s,r},\mu_{T,r})$ at proxy and target scale, modelled as bivariate Gaussian
+across recipes with covariance $\Sigma$. Seed scores add Gaussian noise whose variance we
+pool across recipes. We estimate $\Sigma$ by moments (observed covariance of recipe means
+minus noise, projected to be positive semi-definite) and draw from the resulting
+empirical-Bayes posterior of the true means. Over the 300 pairs we then estimate:
+\emph{target-noise error}, the share of pairs where the 3-seed target sign differs from
+the sign of the true target means (the \emph{ceiling} is one minus this); \emph{true
+reordering}, the share where the true proxy and true target signs differ; and
+\emph{proxy-noise error}, defined analogously to target-noise error. Pairs share recipes,
+so all intervals come from a recipe-cluster bootstrap with resamples shared across tasks,
+sizes and statistics.
+
+\paragraph{Validation and pre-registration.} Before any real-data use we simulated
+suites from three generators calibrated to DataDecide: Gaussian, the empirical recipe
+structure, and heteroscedastic Student-$t$ noise. The error components' 95\% intervals
+covered the truth in \ncovMin--\ncovMax{} of cases. The estimator's \emph{shares} of
+observed error under-covered (\nshareCovMin--\nshareCovMax), so we never report them
+with intervals. In a posterior predictive check, the observed 1B test--retest fell inside
+its 95\% predictive interval for \nppcInside{} of \nppcN{} tasks. The confirmatory
+hypotheses were frozen in a version-controlled pre-registration before the corresponding
+data were scored, and every deviation is logged (Appendix~\ref{app:deviations}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_decomposition.pdf}
+\vspace{-6mm}
+\caption{\E{} OLMES-10 mean, 3-seed proxies vs.\ the 3-seed 1B target, with 95\%
+recipe-cluster intervals. (a) Observed decision accuracy stays below the ceiling set by
+the target's own noise. (b) True reordering and proxy noise shrink with proxy scale;
+target noise is constant.}
+\label{fig:decomp}
+\end{figure*}
+
+\section{What Decision Error Is Made Of}
+\paragraph{The target disagrees with itself.\E} A single 1B seed agrees with the mean of
+the other two seeds on only \nretest{} \nretestCI{} of recipe pairs (10-task mean). A
+single 530M seed already reaches \noneseedFiveThirty{} against the same held-out targets.
+
+\paragraph{Decomposition by scale.\E} Figure~\ref{fig:decomp} shows the components.
+Measured against its own noise-free means, the 3-seed 1B ranking has a ceiling of
+\nceiling{} \nceilingCI{}, so no proxy can appear better. The ceiling ranges from
+\nceilingMin{} (\nceilingMinTask) to \nceilingMax{} (\nceilingMaxTask) across tasks. True
+reordering is substantial for small proxies (\nreorderOneFifty{} at 150M) and falls to
+\nreorderFiveThirty{} \nreorderFiveThirtyCI{} at 530M. Its interval excludes zero, so
+recipes genuinely reorder even close to the target. Removing target noise alone repairs
+little of the 530M error, because the target's mistakes fall on near-ties that proxies
+also get wrong.
+
+\paragraph{Resolvable pairs.\E} To avoid selecting and scoring on the same noisy target,
+we bin pairs by the 1B gap measured on two target seeds and score against the third. On
+pairs with $|z|\ge 3$, three 530M seeds agree with the held-out seed on
+\nheldoutTopFiveThirty{} \nheldoutTopFiveThirtyCI{}; the target's own two-seed mean agrees
+on \ninternalTop{}.
+
+\paragraph{Seeds versus scale.\E} At matched compute, extra seeds and a larger proxy
+trade roughly evenly. Two 300M seeds (\nsvsTwoByThreeHundredCost{} of a 1B run's compute)
+match one 530M run (\nsvsFiveThirtyCost): the difference in agreement with held-out 1B
+seeds is \nsvsTwoByThreeHundred, a result C5 later confirms. Three 530M seeds agree with
+the target as well as an independent 1B run does (\nsvsThreeByFiveThirty) at
+\nsvsThreeByFiveThirtyCost{} of its cost. Scale clearly wins only at the small end: three
+150M seeds versus one 300M run gives \nsvsScaleWins.
+
+\paragraph{Where target noise comes from.\C} DataDecide's per-instance predictions show
+that sampling benchmark items accounts for a median \nitemShare{} of the variance of a
+1B score gap, the rest being seed noise. Judged against recipe means over the whole item
+population, the ceiling drops from \nceilFixed{} to \nceilPop{} (difference
+\nceilDiffCI{}). Under alternative targets (530M; per-character accuracy) the ceiling stays
+between \naltCeilMin{} and \naltCeilMax{}\E.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llc@{}}
+\toprule
+ & Hypothesis (pre-registered) & Estimate [95\% CI] \\
+\midrule
+C1 & target-noise error $>0.02$ & \nCOneest{} \nCOneci \\
+C2 & reordering shrinks 150M$\to$530M & \nCTwoest{} \nCTwoci \\
+C3 & reordering $>0$ at 530M & \nCThreeest{} \nCThreeci \\
+C4 & agreement on resolvable pairs $\ge 0.9$ & \nCFourest{} \nCFourci \\
+C5 & 2$\times$300M $\approx$ 1$\times$530M ($\pm0.05$) & \nCFiveest{} \nCFiveci \\
+\midrule
+H1 & Brier: CSD $<$ ranking + const.\ conf. & \nHOneest{} \nHOneci \\
+H2 & CSD ECE $\le 0.05$, $<$ noise-only & \nececsd{} vs.\ \necenoiseonly \\
+H3 & Brier: CSD $<$ extrapolation & \nHThreeest{} \nHThreeci \\
+H4 & Brier: CSD $\le$ noise-only $+0.005$ & \nHFourest{} \nHFourci \\
+\bottomrule
+\end{tabular}
+\caption{\C{} Pre-registered tests on SciQ, LAMBADA and BLiMP (300 re-scored checkpoints;
+mean over benchmarks). Each criterion holds on the mean and in the predicted direction on
+at least two of three benchmarks; \emph{all nine are supported}. Brier rows are
+differences (CSD minus baseline).}
+\label{tab:prereg}
+\end{table}
+
+\section{Pre-registered Replication}
+To test whether these findings are artefacts of the ten tasks we had explored, we
+re-scored all 300 DataDecide final checkpoints (25 recipes $\times$ 3 seeds $\times$
+\{150M, 300M, 530M, 1B\}) on three benchmarks absent from that analysis: SciQ
+\citep{welbl2017sciq}, LAMBADA \citep{paperno2016lambada} and BLiMP
+\citep{warstadt2020blimp}. Our scoring harness reproduces DataDecide's released
+per-instance log-likelihoods for the same checkpoints (Appendix~\ref{app:harness}).
+Hypotheses C1--C5 and their criteria were frozen beforehand. All five are supported
+(Table~\ref{tab:prereg}). The effects are somewhat smaller than on OLMES-10: target-noise
+error \nCOneest{} and reordering at 530M \nCThreeest{}. Agreement on resolvable pairs is
+higher, at \nCFourest{}.
+
+\section{Calibrated Small-Scale Decisions}
+\paragraph{Method.} A lab rarely has target runs, but it has its own proxy seeds. CSD
+needs only one quantity it cannot measure: the \emph{transfer correlation} $\rho$
+between true recipe means at proxy and target scale, which encodes reordering risk. Let
+$z_r$ be the standardised $k$-seed proxy mean of recipe $r$, and $\lambda$ the proxy
+reliability (share of between-recipe variance not due to seed noise, estimated from the
+seeds). Under the model of \S2, with $c=\rho\sqrt{\lambda}$,
+\begin{equation*}
+P(\mu_{T,a}>\mu_{T,b}) = \Phi\!\left(\frac{c\,(z_a-z_b)}{\sqrt{2(1-c^2)}}\right).
+\end{equation*}
+We learn how $\rho$ decays with the compute gap from DataDecide's ladder:
+$\operatorname{atanh}\rho = \ncurveA \ncurveB\,\log_{10}(C_T/C_s)$, fitted on all
+proxy--target pairs with targets up to 530M only. The same model yields the probability
+that each recipe is best, flags \emph{too close to call} pairs, and compares extra seeds
+against a larger proxy. CSD does not change which recipe wins. It quantifies how far each
+decision can be trusted.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig2_csd_reliability.pdf}
+\vspace{-6mm}
+\caption{\C{} CSD reliability on held-out benchmarks (150M--530M proxies $\to$ observed
+1B outcomes). Inset: calibration error and Brier score of CSD and baselines.}
+\label{fig:csd}
+\end{figure}
+
+\paragraph{Development.\E} In leave-one-task-out evaluation on OLMES-10, predicting observed
+1B outcomes from 60M--530M proxies with the curve fitted only up to 530M targets, CSD's
+calibration error was \ndevEceCsdMin--\ndevEceCsdMax{} across proxy sizes. The noise-only
+rule reached \ndevEceNoiseMin--\ndevEceNoiseMax{} and was most overconfident for small
+proxies. CSD's Brier score beat constant-confidence ranking at every size (by
+\ndevBrierConstMin{} to \ndevBrierConstMax).
+
+\paragraph{Pre-registered test.\C} CSD was developed only on OLMES-10, then frozen. We
+predicted observed 3-seed 1B outcomes on SciQ, LAMBADA and BLiMP from 150M--530M proxies.
+Because the transfer curve never saw a 1B target, this mirrors a lab predicting beyond its
+ladder. We compared against three baselines: a seed-aware rule assuming no reordering
+($\rho=1$), ranking with DataDecide-style constant confidence, and log-linear
+extrapolation. All four hypotheses hold (Table~\ref{tab:prereg}). CSD's calibration error
+is \nececsd{}, against \necenoiseonly{} for the noise-only rule and
+\necerankconstant{} for constant confidence (Figure~\ref{fig:csd}). When CSD predicts
+\nrelTopP, the proxy winner wins \nrelTopFreq{} of the time; at \nrelLastP{} (covering
+\nrelLastShare{} of pairs) it wins \nrelLastFreq. Its advantage over the noise-only rule
+lies in calibration rather than Brier score, and it is largest for small proxies, where
+reordering dominates.
+
+\section{Related Work}
+Signal-to-noise analyses of benchmarks \citep{heineman2025signal} relate small-model noise
+to decision accuracy, and \citet[App.~B.1]{heineman2025signal} resample target
+checkpoints. We instead separate seed-level target noise, proxy noise and reordering.
+Proxy metrics and model ladders forecast scores
+\citep{bhagia2024ladder,rbridge2025,proxymetrics2026}; CSD forecasts calibrated
+decisions. Reordering has been traced to proxy hyperparameters \citep{smalltraining2025}.
+Our estimator is model-based rather than a classical reliability correction
+\citep{spearman1904proof}, which can misbehave \citep{measuredreal2026}. Statistical
+practice for evaluation \citep{miller2024errorbars,biderman2024lessons} and seed
+variability \citep{vanderwal2025polypythias} motivate our design.
+
+\section{Conclusion}
+Small-scale data decisions are better than their raw agreement suggests. Part of the
+apparent error belongs to the noisy target. Mid-size proxies are almost always right
+when the target can tell recipes apart. The remaining error is genuine reordering that
+shrinks with scale. We recommend reporting target test--retest, running at least three
+seeds, stating ties explicitly, and using calibrated probabilities such as CSD's instead
+of bare rankings.
+
+\section*{Limitations}
+Our evidence comes from one suite: 25 recipes from one organisation, with a 1B maximum
+target. CSD is validated only up to 1B, and its transfer curve is extrapolated for larger
+targets. The confirmatory benchmarks are new, but the checkpoints were also used in the
+exploratory phase. Three target seeds limit precision. Our Gaussian noise model passed a
+10-seed check on PolyPythias \citep{vanderwal2025polypythias} (Appendix~\ref{app:deviations})
+but failed a looser cross-setup comparison. Shares of error are reported without
+intervals. Some DataDecide instance archives were incomplete, so the item-level analysis
+uses 24 recipes. No models were trained.
+
+\section*{Ethics Statement}
+We use only publicly released models, benchmarks and predictions. Better data-selection
+decisions may reduce wasted compute; they do not by themselves address the content risks
+of the corpora being compared.
+
+\bibliography{refs}
+
+\appendix
+\section{Pre-registration and Deviations}
+\label{app:deviations}
+Hypotheses C1--C5 and item-level analyses were frozen before any re-scored data existed;
+the CSD test (H1--H4) was frozen in a later addendum before any CSD prediction was
+computed on the new benchmarks. Deviations, each logged before the affected analysis: (i)~an
+item-level sanity gate failed because 6 of 475 released instance archives lack the
+final checkpoint, so that analysis drops one recipe; (ii)~a noise-model criterion that
+failed by construction for 3-seed estimates was replaced by a calibrated Monte-Carlo test
+before its data existed. On PolyPythias (10 seeds per size), the 3-seed SD error
+(\nsTwoObs) lies within its Gaussian null (95th percentile \nsTwoQ, $p=\nsTwoP$), and
+\nsTwoShapiro{} of cells pass a normality test; a descriptive cross-setup comparison of
+1B seed noise met its criterion on only \nsOneIn{} of \nsOneN{} tasks.
+
+\section{Scoring Harness and Compute}
+\label{app:harness}
+DataDecide checkpoints (OLMo-1) are converted to a standard Llama implementation and
+scored with lm-eval-style cloze formats in fp16. Replaying DataDecide's own request files
+reproduces its released per-instance log-likelihoods for the same checkpoint, and fp16
+changed no answer in our check. All 350 scoring jobs (including 50 PolyPythia models) ran
+on a single laptop GPU plus a few cloud T4s. Code, pre-registration and results will be
+released.
+
+\end{document}
