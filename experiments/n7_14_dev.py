@@ -9,7 +9,9 @@
    than the ladder covers).
 Methods: CSD-pooled (rho from the curve), CSD-anchored (task level from the adjacent
 smaller proxy scale, pooled slope), noise-only (rho = 1), plain ranking (P in {0, 1}),
-log-linear extrapolation over proxy sizes up to s (P in {0, 1}).
+log-linear extrapolation over proxy sizes up to s (P in {0, 1}), and ranking_constant:
+the proxy ranking with every decision given the average decision accuracy at that proxy
+size on the other 9 tasks (what a lab could do with published DataDecide numbers).
 Scores: Brier (primary), accuracy, ECE; recipe-cluster bootstrap CIs of Brier
 differences vs CSD-pooled. The SciQ/LAMBADA/BLiMP data are NOT used here.
 Writes results/n7_14_dev.json.
@@ -47,7 +49,14 @@ _EXCLUDE = ("750M",)
 _PROXIES = ("60M", "150M", "300M", "530M")
 _ANCHOR = {"60M": "20M", "150M": "90M", "300M": "150M", "530M": "300M"}
 _REGIMES = {"in_range": "1B", "scale_extrapolation": "530M"}
-_METHODS = ("csd_pooled", "csd_anchored", "noise_only", "ranking", "extrapolation")
+_METHODS = (
+    "csd_pooled",
+    "csd_anchored",
+    "noise_only",
+    "ranking",
+    "ranking_constant",
+    "extrapolation",
+)
 
 
 def _ladder(arr, tasks, sizes, compute):
@@ -129,12 +138,23 @@ def main() -> None:
         for s in _PROXIES:
             per_task = {}
             store = {m: [] for m in _METHODS}  # per task: (P matrix, outcome matrix)
+            acc_s = {}
+            for t in comps:  # observed decision accuracy of the plain ranking per task
+                zt = csd.proxy_standardise(arr[t][s])["z"]
+                dt = zt[:, None] - zt[None, :]
+                rk = np.where(dt > 0, 1.0, np.where(dt < 0, 0.0, 0.5))
+                acc_s[t] = csd.score_pairs(rk, csd.pair_outcomes(arr[t][_TARGET]))["accuracy"]
             for held in comps:
                 curve = _fit(pts, [t for t in comps if t != held], max_t, sizes)
                 lam_t = csd.proxy_standardise(arr[held][_TARGET])["lam"]
                 probs, rhos = _probs(arr[held], s, curve, compute, sizes, lam_t)
                 outc = csd.pair_outcomes(arr[held][_TARGET])
                 per_task[held] = rhos
+                const = float(np.mean([acc_s[t] for t in comps if t != held]))
+                rk = probs["ranking"]
+                probs["ranking_constant"] = np.where(
+                    rk == 1.0, const, np.where(rk == 0.0, 1.0 - const, 0.5)
+                )
                 for m, pm in probs.items():
                     store[m].append((pm, outc))
             summ = {}
