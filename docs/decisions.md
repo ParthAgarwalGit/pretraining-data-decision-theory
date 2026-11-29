@@ -1495,3 +1495,18 @@ Source: `results/n7_12_tie_rule.json`.
 - **The usable recommendation for the paper.** Abstain on |z| below about 1.3 at 300M–530M and report "too close to call"; do not trust any threshold at 150M or below. All of this is exploratory.
 
 **Decided by:** Agent (orchestrator), N7-08 and N7-12.
+
+## 2026-11-29 — N7-14 CSD: exploratory development on OLMES-10, then frozen (Addendum 2)
+
+Source: `results/n7_14_dev.json`, leave-one-task-out on OLMES-10, predicting observed 1B pair outcomes.
+
+- **Calibration.** CSD-pooled is well calibrated: ECE 0.015–0.042 across proxies 60M–530M. The noise-only rule (rho = 1) gives 0.035–0.102 and is overconfident at small scales.
+- **Against ranking with constant confidence.** CSD's Brier score is better by 0.024–0.027 at every proxy size, and every CI excludes 0.
+- **Against plain ranking and extrapolation.** Better by 0.045–0.110.
+- **Against noise-only.** The Brier difference is small (≤ 0.008), and its CI includes 0.
+- **Decisions are unchanged.** Accuracy of the predicted winner is identical by construction: CSD changes how far each decision should be trusted, not which recipe it picks.
+- **Fitting only up to 530M** (the "scale extrapolation" regime) gives the same results as fitting up to 1B. The curve barely moves: a = 2.47 vs 2.41, b = −0.50 vs −0.46.
+- **No proxy-size term.** Adding log proxy compute to the curve changes little (0.07 per decade), so the ratio-only form is kept.
+- **Anchored variant.** It helps only at 60M. CSD-pooled is primary because it needs just one proxy scale.
+
+**Decided by:** Agent (orchestrator), N7-14. The confirmatory test is pre-registered in `docs/preregistration.md`, Addendum 2.

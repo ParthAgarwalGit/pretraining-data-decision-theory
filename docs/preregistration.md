@@ -141,3 +141,34 @@ decided from the 1B scores alone, before any proxy is examined.
 - **Approval and timing.** Approved by the PI on 2026-11-22. Committed before any
   PolyPythia output was produced: the N7-11 GPU jobs were running, but nothing had been
   copied back or analysed.
+
+## Addendum 2 (2026-11-29): confirmatory test of the CSD method (N7-14)
+
+This addendum was frozen before CSD predictions were ever computed on the confirmatory benchmarks.
+
+- **What the data were already used for.** The SciQ, LAMBADA and BLiMP scores of the 300 re-scored checkpoints were used for C1–C5 (section 3). Those analyses are aggregate decomposition statistics. No CSD prediction, baseline prediction or calibration on these benchmarks has been computed.
+- **Development.** CSD was developed and its variant chosen on OLMES-10 only (`results/n7_14_dev.json`, exploratory).
+
+**Frozen method: CSD-pooled.**
+- **Transfer curve.** atanh(rho) = a + b·log10(C_T/C_s). It is fit on all 10 OLMES-10 tasks, using every ladder pair with target ≤ 530M; 750M is excluded. This gives a = 2.4711, b = −0.5050.
+- **Predictions.** Pairwise win probabilities from 3-seed proxies at 150M, 300M and 530M, for the observed 3-seed 1B outcome. The 1B reliability is used only to refer the probability to the observed target.
+- **Code.** `src/pdt/analysis/csd.py` and `experiments/n7_14_confirmatory.py` at the commit that adds this addendum.
+
+**Baselines:**
+- noise-only (rho = 1);
+- ranking with constant confidence, i.e. the OLMES-10 mean decision accuracy at that proxy size;
+- log-linear extrapolation over 150M..s, at 300M and 530M;
+- plain ranking (descriptive only).
+
+**Hypotheses.** Pooled over benchmarks × proxy sizes, with a recipe-cluster bootstrap, B = 200:
+
+| | Hypothesis | Criterion |
+|---|---|---|
+| H1 | Brier(CSD) < Brier(ranking with constant confidence) | upper end of the 95% CI of the difference < 0 |
+| H2 | CSD is calibrated | pooled ECE ≤ 0.05, and ECE(CSD) < ECE(noise-only) |
+| H3 | Brier(CSD) < Brier(extrapolation), at 300M and 530M | upper end of the CI < 0 |
+| H4 | CSD is not worse than the noise-only rule | Brier(CSD) − Brier(noise-only): upper end of the CI < 0.005 |
+
+**Decision rule.** The criterion holds on the pooled value **and** the predicted direction holds on at least 2 of 3 benchmarks, pooled over proxy sizes.
+
+**Secondary (reported, not tested).** The anchored variant, per-size Brier scores and the reliability diagram.
