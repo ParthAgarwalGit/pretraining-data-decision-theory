@@ -1526,5 +1526,43 @@ Source: `results/n7_14_confirmatory.json`, frozen at `ff2f362`. The data are Sci
 - **Reliability.** Predicted probability against observed frequency: 0.93 → 0.93 and 0.99 → 0.98. One mid range is under-confident: 0.72 → 0.82.
 - **Determinism.** A re-run gave an identical payload.
 - **Interpretation.** CSD's gain over a seed-aware noise-only rule is calibration, not Brier score. Its large gains are over what labs typically use: ranking with or without a constant confidence, and extrapolation.
+## 2026-11-29 — CONFIRMATORY results: N7-11 (C1–C5 all supported) and N7-10 S2 (passed)
+
+### Scoring
+
+All 350 jobs completed with 0 outstanding failures:
+- **DataDecide:** 300 final checkpoints, i.e. 25 recipes × 3 seeds × {150M, 300M, 530M, 1B}, on SciQ, LAMBADA and BLiMP.
+- **PolyPythia:** 50 checkpoints.
+
+The work ran on the RTX 4060 laptop GPU, plus 27 DataDecide jobs (19 at 150M, 8 at 1B) on Colab T4s; each job's GPU is recorded in its `done.json`. All scoring used fp16. Throughput is in `results/n7_04_throughput.json`. A 1B checkpoint took 269 s on the 4060 and 614 s on a T4, scoring only.
+
+### N7-11
+
+Source: `results/n7_11_confirmatory.json`, analysed with the script committed before the data existed. No benchmark was dropped. The 1B mean scores are SciQ 0.872, LAMBADA 0.556 and BLiMP 0.821. Three-benchmark mean with 95% recipe-cluster CIs:
+
+| | Statistic | Estimate | Criterion met | Benchmarks in predicted direction | Supported |
+|---|---|---|---|---|---|
+| C1 | `target_noise_err` | 0.056 [0.039, 0.077] | yes (lower bound > 0.02) | 2/3 | **SUPPORTED** |
+| C2 | `reorder(150M) − reorder(530M)` | 0.096 [0.035, 0.132] | yes (> 0) | 3/3 | **SUPPORTED** |
+| C3 | `reorder(530M)` | 0.039 [0.012, 0.081] | yes (lower bound > 0) | 2/3 | **SUPPORTED** |
+| C4 | held-out top-bin agreement, 530M ×3 | 0.986 [0.960, 0.997] | yes (≥ 0.90) | 3/3 | **SUPPORTED** |
+| C5 | `acc(300M×2) − acc(530M×1)` | 0.012 [−0.013, 0.039] | yes (within ±0.05) | 3/3 | **SUPPORTED** |
+
+- **Effect sizes compared with the exploratory OLMES-10 analysis (N7-06):**
+  - The target-noise error is smaller here: 0.056 against 0.085.
+  - Reordering at 530M is smaller: 0.039 against 0.078.
+  - The resolvable-pair agreement is higher: 0.986 against 0.952.
+- **Weakest per-benchmark results:** LAMBADA's target-noise error is 0.017, and BLiMP's reordering at 530M is a point estimate of 0.
+- **Determinism.** A re-run of the analysis gave an identical payload.
+
+### N7-10 S2
+
+Source: `results/n7_10_s2_polypythia.json`, PolyPythia with 10 seeds × 5 sizes × 3 benchmarks.
+
+- **S2a (Amendment 1): passed.** The median over 15 cells of the 3-of-10 subset SD error is 0.350. The Gaussian Monte-Carlo null has median 0.334 and 95th percentile 0.365 (one-sided p = 0.18).
+- **S2b: passed.** Shapiro–Wilk p > 0.01 in 87% of cells; at least 80% was required.
+- **Outlier seeds.** Individual cells show them, for example Pythia-410M on LAMBADA with seed SD 0.079. This is consistent with the PolyPythia paper.
+- **Conclusion.** The Gaussian 3-seed noise model is adequate.
+- **Determinism.** A re-run gave an identical payload.
 
 **Decided by:** Agent (orchestrator). The results are reported as obtained.

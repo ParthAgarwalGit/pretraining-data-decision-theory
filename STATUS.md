@@ -138,8 +138,8 @@ States: `TODO` | `IN PROGRESS` | `IN REVIEW` | `DONE` | `BLOCKED` | `DROPPED`
 | N7-07 | Re-score prior conclusions (E6) | TODO | |  |
 | N7-08 | Alternative targets (E7) | IN REVIEW | | exploratory; ceiling 0.895-0.915 and shrinking reordering hold for 530M target and acc_per_char |
 | N7-09 | Instance-level noise (E5) | IN REVIEW | | 24 recipes (PI deviation); I2, I3 met; I3 interpretation limited (decisions 2026-11-21) |
-| N7-10 | Many-seed checks (E4/E4b) | IN PROGRESS | | S1 done (criterion not met, 5/8); S2 (PolyPythia) needs GPU |
-| N7-11 | Confirmatory re-evaluation on new benchmarks (E11) | TODO | |  |
+| N7-10 | Many-seed checks (E4/E4b) | IN REVIEW | | S1 not met (descriptive, 5/8); S2 passed (Amendment 1) |
+| N7-11 | Confirmatory re-evaluation on new benchmarks (E11) | IN REVIEW | | 300 checkpoints scored; pre-registered C1-C5 all SUPPORTED (`results/n7_11_confirmatory.json`) |
 | N7-12 | Tie-aware abstention rule (E10) | IN REVIEW | | exploratory; fixes noise errors (530M: 72% decided at 94.5% latent acc) but not reordering |
 | N7-14 | Calibrated Small-Scale Decisions (CSD) method | IN REVIEW | | pre-registered H1-H4 all supported (`results/n7_14_confirmatory.json`); `pdt decide` CLI next |
 | N7-13 | Workshop draft | TODO | |  |

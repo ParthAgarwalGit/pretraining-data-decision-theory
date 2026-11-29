@@ -1,0 +1,139 @@
+{
+  "provenance": {
+    "git_sha": "e108112556999c03256221ea5f70336376d4b1a2",
+    "git_dirty": false,
+    "utc_timestamp": "2026-11-29T05:04:04.093326+00:00",
+    "python_version": "3.12.10",
+    "package_versions": {
+      "numpy": "2.5.2",
+      "scipy": "1.18.1",
+      "pandas": "3.0.5",
+      "polars": "1.44.1",
+      "pyarrow": "25.0.1",
+      "huggingface_hub": "1.29.0",
+      "datasets": "5.0.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.1"
+    },
+    "seed": null,
+    "config": {
+      "task": "N7-04"
+    }
+  },
+  "data": {
+    "status": "scoring throughput from the completed N7-11 / S2 runs (fp16)",
+    "n_jobs": 350,
+    "by_kind_size_gpu": {
+      "datadecide|150M|NVIDIA GeForce RTX 4060 Laptop GPU": {
+        "n_jobs": 56,
+        "median_job_seconds": 58.216917634010315,
+        "median_load_seconds_incl_download": 1.0836822986602783,
+        "median_tokens_per_second": {
+          "sciq": 53029.13309405492,
+          "lambada_openai": 53981.0754293232,
+          "blimp": 45345.22875209818
+        }
+      },
+      "datadecide|150M|Tesla T4": {
+        "n_jobs": 19,
+        "median_job_seconds": 84.3565080165863,
+        "median_load_seconds_incl_download": 8.379756212234497,
+        "median_tokens_per_second": {
+          "sciq": 46631.54928324482,
+          "lambada_openai": 48739.8675837845,
+          "blimp": 34110.7107640953
+        }
+      },
+      "datadecide|1B|NVIDIA GeForce RTX 4060 Laptop GPU": {
+        "n_jobs": 67,
+        "median_job_seconds": 268.87692737579346,
+        "median_load_seconds_incl_download": 10.33438754081726,
+        "median_tokens_per_second": {
+          "sciq": 9747.81256070531,
+          "lambada_openai": 10021.691071178857,
+          "blimp": 8858.232463180651
+        }
+      },
+      "datadecide|1B|Tesla T4": {
+        "n_jobs": 8,
+        "median_job_seconds": 614.3326971530914,
+        "median_load_seconds_incl_download": 270.5124479532242,
+        "median_tokens_per_second": {
+          "sciq": 7452.694228903235,
+          "lambada_openai": 7255.516877405527,
+          "blimp": 6305.3458323074265
+        }
+      },
+      "datadecide|300M|NVIDIA GeForce RTX 4060 Laptop GPU": {
+        "n_jobs": 75,
+        "median_job_seconds": 89.49708127975464,
+        "median_load_seconds_incl_download": 1.4849209785461426,
+        "median_tokens_per_second": {
+          "sciq": 31059.676783128605,
+          "lambada_openai": 32404.361371958872,
+          "blimp": 26004.185078422644
+        }
+      },
+      "datadecide|530M|NVIDIA GeForce RTX 4060 Laptop GPU": {
+        "n_jobs": 75,
+        "median_job_seconds": 159.88950037956238,
+        "median_load_seconds_incl_download": 3.6645333766937256,
+        "median_tokens_per_second": {
+          "sciq": 14391.772024235124,
+          "lambada_openai": 15835.803521263017,
+          "blimp": 15213.929677287619
+        }
+      },
+      "hf|14m|NVIDIA GeForce RTX 4060 Laptop GPU": {
+        "n_jobs": 10,
+        "median_job_seconds": 32.36833465099335,
+        "median_load_seconds_incl_download": 3.268790602684021,
+        "median_tokens_per_second": {
+          "sciq": 353556.6292505596,
+          "lambada_openai": 429276.82210428966,
+          "blimp": 116806.20800756791
+        }
+      },
+      "hf|160m|NVIDIA GeForce RTX 4060 Laptop GPU": {
+        "n_jobs": 10,
+        "median_job_seconds": 54.60173439979553,
+        "median_load_seconds_incl_download": 3.608641028404236,
+        "median_tokens_per_second": {
+          "sciq": 57012.46449653698,
+          "lambada_openai": 59702.83094325804,
+          "blimp": 57172.62442106281
+        }
+      },
+      "hf|31m|NVIDIA GeForce RTX 4060 Laptop GPU": {
+        "n_jobs": 10,
+        "median_job_seconds": 34.37407159805298,
+        "median_load_seconds_incl_download": 3.2405238151550293,
+        "median_tokens_per_second": {
+          "sciq": 225895.87863818964,
+          "lambada_openai": 262789.47555107553,
+          "blimp": 102927.93538795423
+        }
+      },
+      "hf|410m|NVIDIA GeForce RTX 4060 Laptop GPU": {
+        "n_jobs": 10,
+        "median_job_seconds": 90.36335754394531,
+        "median_load_seconds_incl_download": 4.160395860671997,
+        "median_tokens_per_second": {
+          "sciq": 32677.014998160506,
+          "lambada_openai": 34108.21089132006,
+          "blimp": 27363.703622111127
+        }
+      },
+      "hf|70m|NVIDIA GeForce RTX 4060 Laptop GPU": {
+        "n_jobs": 10,
+        "median_job_seconds": 40.617140889167786,
+        "median_load_seconds_incl_download": 3.3428679704666138,
+        "median_tokens_per_second": {
+          "sciq": 118511.84670562687,
+          "lambada_openai": 125653.9482253617,
+          "blimp": 84741.14227137789
+        }
+      }
+    }
+  }
+}
