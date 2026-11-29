@@ -1,0 +1,228 @@
+{
+  "provenance": {
+    "git_sha": "f11fc6784284d4152625736e445d0443e6292b3c",
+    "git_dirty": false,
+    "utc_timestamp": "2026-11-29T05:02:47.570077+00:00",
+    "python_version": "3.12.10",
+    "package_versions": {
+      "numpy": "2.5.2",
+      "scipy": "1.18.1",
+      "pandas": "3.0.5",
+      "polars": "1.44.1",
+      "pyarrow": "25.0.1",
+      "huggingface_hub": "1.29.0",
+      "datasets": "5.0.1",
+      "statsmodels": "0.15.0",
+      "matplotlib": "3.11.1"
+    },
+    "seed": 20261125,
+    "config": {
+      "task": "N7-11",
+      "seed": 20261125,
+      "preregistration_commit": "ff4b978"
+    }
+  },
+  "data": {
+    "status": "CONFIRMATORY (pre-registered C1-C5, docs/preregistration.md section 3)",
+    "benchmarks_kept": [
+      "sciq",
+      "lambada_openai",
+      "blimp"
+    ],
+    "benchmarks_dropped": [],
+    "statistics": {
+      "C1": "target_noise_err (530M fit)",
+      "C2": "reorder(150M) - reorder(530M)",
+      "C3": "reorder(530M)",
+      "C4": "held-out top-bin agreement, 530M x3",
+      "C5": "acc(300M x2) - acc(530M x1)"
+    },
+    "mean_over_kept": {
+      "C1": {
+        "estimate": 0.05605185185185186,
+        "ci95": [
+          0.03889311109469559,
+          0.07671357995632447
+        ]
+      },
+      "C2": {
+        "estimate": 0.09567407407407406,
+        "ci95": [
+          0.035240105380730385,
+          0.13152205873105705
+        ]
+      },
+      "C3": {
+        "estimate": 0.039074074074074074,
+        "ci95": [
+          0.011632624271113673,
+          0.08072482029727095
+        ]
+      },
+      "C4": {
+        "estimate": 0.9860353361448627,
+        "ci95": [
+          0.9597571467679052,
+          0.9967118702475356
+        ]
+      },
+      "C5": {
+        "estimate": 0.012280474121279602,
+        "ci95": [
+          -0.013010399011905472,
+          0.0389994115423888
+        ]
+      }
+    },
+    "per_benchmark": {
+      "sciq": {
+        "C1": {
+          "estimate": 0.06634444444444446,
+          "ci95": [
+            0.036105873879641495,
+            0.10675121389567756
+          ]
+        },
+        "C2": {
+          "estimate": 0.08462222222222221,
+          "ci95": [
+            0.05050294242305685,
+            0.14377403206291592
+          ]
+        },
+        "C3": {
+          "estimate": 0.06703333333333333,
+          "ci95": [
+            0.0,
+            0.15798605589909703
+          ]
+        },
+        "C4": {
+          "estimate": 0.9868995633187773,
+          "ci95": [
+            0.942481337656462,
+            1.0
+          ]
+        },
+        "C5": {
+          "estimate": -0.0008781366600679741,
+          "ci95": [
+            -0.04630976847576148,
+            0.03327283037337806
+          ]
+        }
+      },
+      "lambada_openai": {
+        "C1": {
+          "estimate": 0.017300000000000003,
+          "ci95": [
+            0.005755912786400603,
+            0.03474133167057902
+          ]
+        },
+        "C2": {
+          "estimate": 0.03293333333333333,
+          "ci95": [
+            0.011249166376349993,
+            0.06628942941008016
+          ]
+        },
+        "C3": {
+          "estimate": 0.050188888888888894,
+          "ci95": [
+            0.020649921197793544,
+            0.07532962650318699
+          ]
+        },
+        "C4": {
+          "estimate": 0.9893333333333333,
+          "ci95": [
+            0.9554205590735251,
+            1.0
+          ]
+        },
+        "C5": {
+          "estimate": 0.002534373838721682,
+          "ci95": [
+            -0.01794346978557509,
+            0.021555403579323063
+          ]
+        }
+      },
+      "blimp": {
+        "C1": {
+          "estimate": 0.08451111111111112,
+          "ci95": [
+            0.043288553639846745,
+            0.1348984674214019
+          ]
+        },
+        "C2": {
+          "estimate": 0.16946666666666665,
+          "ci95": [
+            0.012232927239523276,
+            0.2476829812206573
+          ]
+        },
+        "C3": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.10576984112378852
+          ]
+        },
+        "C4": {
+          "estimate": 0.9818731117824774,
+          "ci95": [
+            0.9407110404361654,
+            1.0
+          ]
+        },
+        "C5": {
+          "estimate": 0.0351851851851851,
+          "ci95": [
+            -0.011394757433489826,
+            0.08913374042145591
+          ]
+        }
+      }
+    },
+    "decisions": {
+      "C1": {
+        "mean_criterion_met": true,
+        "n_benchmarks_in_direction": 2,
+        "supported": true
+      },
+      "C2": {
+        "mean_criterion_met": true,
+        "n_benchmarks_in_direction": 3,
+        "supported": true
+      },
+      "C3": {
+        "mean_criterion_met": true,
+        "n_benchmarks_in_direction": 2,
+        "supported": true
+      },
+      "C4": {
+        "mean_criterion_met": true,
+        "n_benchmarks_in_direction": 3,
+        "supported": true
+      },
+      "C5": {
+        "mean_criterion_met": true,
+        "n_benchmarks_in_direction": 3,
+        "supported": true
+      }
+    },
+    "benchmark_scores_1B_mean": {
+      "sciq": 0.8723199999999999,
+      "lambada_openai": 0.556149815641374,
+      "blimp": 0.8213400995024875
+    },
+    "bootstrap": {
+      "B": 200,
+      "seed": 20261125,
+      "unit": "recipe (cluster)"
+    }
+  }
+}
