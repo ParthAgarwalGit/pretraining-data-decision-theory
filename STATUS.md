@@ -138,8 +138,8 @@ States: `TODO` | `IN PROGRESS` | `IN REVIEW` | `DONE` | `BLOCKED` | `DROPPED`
 | N7-07 | Re-score prior conclusions (E6) | TODO | |  |
 | N7-08 | Alternative targets (E7) | TODO | |  |
 | N7-09 | Instance-level noise (E5) | IN REVIEW | | 24 recipes (PI deviation); I2, I3 met; I3 interpretation limited (decisions 2026-11-21) |
-| N7-10 | Many-seed checks (E4/E4b) | IN PROGRESS | | S1 done (criterion not met, 5/8); S2 (PolyPythia) needs GPU |
-| N7-11 | Confirmatory re-evaluation on new benchmarks (E11) | TODO | |  |
+| N7-10 | Many-seed checks (E4/E4b) | IN REVIEW | | S1 not met (descriptive, 5/8); S2 passed (Amendment 1) |
+| N7-11 | Confirmatory re-evaluation on new benchmarks (E11) | IN REVIEW | | 300 checkpoints scored; pre-registered C1-C5 all SUPPORTED (`results/n7_11_confirmatory.json`) |
 | N7-12 | Tie-aware abstention rule (E10) | TODO | | stretch |
 | N7-13 | Workshop draft | TODO | |  |
 | **GATE-C7** | **Compute for prospective training (E9)** | TODO | | PI |
